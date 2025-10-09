@@ -1,0 +1,6 @@
+class ObjectNotFoundError(Exception):
+    ...
+
+
+class AccessDeniedError(Exception):
+    ...

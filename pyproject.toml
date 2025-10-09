@@ -1,0 +1,65 @@
+[tool.ruff]
+line-length = 140
+
+lint.select = [
+    "E",  # Стандартные ошибки PEP 8
+    "F",  # Errors detected by flake8
+    "W",  # Warnings (возможно, отключить лишние предупреждения)
+    "C",  # Code style issues
+    "B",  # Bugs
+    "Q",  # Quotes-related errors
+    "T",  # Type-checking related warnings
+    "ANN", # Annotation issues
+    "ARG", # Argument-related errors
+    "DTZ", # Datetime/timezone-related errors
+    "I",   # Ignored imports/errors
+    "PGH", # Potential security issues
+    "RET", # Return statement-related issues
+    "SIM", # Similarity detection
+    "TRY", # Try/except block analysis
+]
+
+lint.ignore = [
+    "ANN101",  # Отключает type hint проверки, т.к. требует даже у self
+    "E203",  # Пробелы вокруг двоеточия (часто встречается в аннотациях типов)
+    "D",     # Докстринги (при желании можно включить позже)
+]
+
+lint.fixable = ["ALL"]  # Автоматически исправляемые ошибки
+lint.unfixable = []      # Исключённые из автоматического исправления
+
+# Настройки форматтера black (интегрируется с Ruff)
+[tool.black]
+line-length = 140
+target-version = ['py311']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.eggs             |
+    \.git              |
+    \.hg               |
+    \.mypy_cache       |
+    \.nox              |
+    \.tox              |
+    \.venv             |
+    _build             |
+    buck-out           |
+    build              |
+    dist
+)/'''
+
+# Форматтер isort
+[tool.isort]
+profile = "black"
+line_length = 140
+skip_gitignore = false
+force_sort_within_sections = true
+multi_line_output = 3
+lines_after_imports = 2
+combine_as_imports = true
+force_single_line = false
+ensure_newline_before_comments = true
+atomic = true
+sections = ["FUTURE", "STDLIB", "THIRD_PARTY", "FIRST_PARTY", "LOCAL_FOLDER"]
+known_first_party = ["your_project_name"]
+known_third_party = ["fastapi", "pyyaml", "requests", "numpy", "pandas", "sqlalchemy"]
