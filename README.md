@@ -41,6 +41,11 @@ docker compose -f docker/docker-compose.yml up -d --build
 
 Скопировать example.env в .env - в целом можно заполнить только секрет, остальное можно оставить как есть.
 
+Миграции
+```bash
+alembic upgrade heads
+```
+
 ```bash
 gunicorn src.app:assemble_app --bind localhost:8080 --worker-class aiohttp.GunicornWebWorker
 ```
